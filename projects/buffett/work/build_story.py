@@ -367,7 +367,7 @@ def main():
     shots,
     phrases: TM.phrasesFromCues(CUES.map(([s, e, text]) => ({{ s, e, text }})), 6)
   }});
-  TM.CAPTIONS = false;
+  TM.CAPTIONS = true;
 }})();
 """
     with open(os.path.join(PROJ, "anim", "story.js"), "w", encoding="utf-8") as fh:

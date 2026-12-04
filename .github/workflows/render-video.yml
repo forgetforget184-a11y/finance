@@ -230,4 +230,5 @@ jobs:
             out/${{ inputs.output_name }}
             chunks/offscreen_text.json
             chunks/cues.json
+            ${{ inputs.project_dir }}/audio/voice.vtt
           retention-days: 7

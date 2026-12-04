@@ -2226,5 +2226,5 @@
     shots,
     phrases: TM.phrasesFromCues(CUES.map(([s, e, text]) => ({ s, e, text })), 6)
   });
-  TM.CAPTIONS = false;
+  TM.CAPTIONS = true;
 })();
