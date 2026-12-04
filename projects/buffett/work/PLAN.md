@@ -196,4 +196,4 @@ Total duration: **1111.61s** (33348 frames @ 30 fps) · Total shots: **193**
 | 190 | 1085.10–1093.77 | `ending` | Instead, he spent his final years building a three-hundred-seven |
 | 191 | 1093.77–1096.06 | `ending` | Now the rest of Wall Street has to wait and see. |
 | 192 | 1096.06–1107.11 | `BLACK_BEAT` | Because when a quiet accountant from Canada holds three hundred  |
-| 193 | 1107.11–1111.21 | `BLACK_BEAT` | It's wondering what Berkshire Hathaway is going to buy next. |
+| 193 | 1107.11–1111.61 | `BLACK_BEAT` | It's wondering what Berkshire Hathaway is going to buy next. |

@@ -10,7 +10,7 @@ def cue_key(item):
     if isinstance(item, (list, tuple)) and item:
         return (round(float(item[0]), 3), str(item[1]) if len(item) > 1 else "")
     if isinstance(item, dict):
-        return (round(float(item.get("t", 0)), 3), str(item.get("sfx", item.get("name", ""))))
+        return (round(float(item.get("t", 0)), 3), str(item.get("type", item.get("sfx", item.get("name", "")))))
     return (0.0, str(item))
 
 

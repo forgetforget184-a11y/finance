@@ -264,6 +264,8 @@ def main():
     ]
     shot_blocks = []
     for i, (a, b, text) in enumerate(CUES):
+        if i == len(CUES) - 1 and b < DUR:
+            b = DUR
         body, opt = make_shot_body(i, a, b, text)
         theme = "CHAPTER" if i in CHAPTERS else ("BLACK_BEAT" if i in STARK_BLACK else pick_scene_theme(i, text))
         plan_rows.append(f"| {i+1} | {a:.2f}–{b:.2f} | `{theme}` | {text.replace('|', '/')[:64]} |")

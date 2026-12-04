@@ -2214,8 +2214,8 @@
     CC.spot(ctx, 960, FL, { w: 380 });
     CC.write(ctx, "BECAUSE WHEN A QUIET ACCOUNTANT...", 960, 520, 86, PAL.white, s.lt, 0.08, 0.65, { font: 'PMarker', maxW: 1550 });
   }, { sfx: [[0.08, 'thud']] });
-  /* 193 ─ 1107.11–1111.21  It's wondering what Berkshire Hathaway is going to buy next. */
-  S(1107.11, 1111.21, (ctx, s) => {
+  /* 193 ─ 1107.11–1111.61  It's wondering what Berkshire Hathaway is going to buy next. */
+  S(1107.11, 1111.61, (ctx, s) => {
     CC.spot(ctx, 960, FL, { w: 380 });
     CC.write(ctx, "IT'S WONDERING WHAT BERKSHIRE HATHAWAY...", 960, 520, 86, PAL.white, s.lt, 0.08, 0.65, { font: 'PMarker', maxW: 1550 });
   }, { sfx: [[0.08, 'thud']] });
