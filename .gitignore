@@ -1,0 +1,12 @@
+node_modules/
+**/node_modules/
+**/frames/
+work_anim/
+chunk_out/
+chunks/
+out/
+*.mp4
+work_mix.wav
+work_audio_norm.wav
+__pycache__/
+*.pyc
