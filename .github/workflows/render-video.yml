@@ -11,7 +11,7 @@ on:
       voice_file:
         description: "Path to voiceover file (MP3 or WAV) relative to repo root"
         required: true
-        default: "projects/buffett/audio/voice.mp3"
+        default: "projects/buffett/audio/voice.wav"
         type: string
       output_name:
         description: "Output MP4 filename"

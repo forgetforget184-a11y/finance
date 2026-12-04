@@ -10,3 +10,4 @@ work_mix.wav
 work_audio_norm.wav
 __pycache__/
 *.pyc
+Generated Audio*.wav
