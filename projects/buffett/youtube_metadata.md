@@ -34,7 +34,7 @@ In this 18-minute animated breakdown, we explain how a 15-year-old kid from Omah
 
 Subscribe for more simple, animated explainers on finance, business history, and investing!
 
-#WarrenBuffett #BerkshireHathaway #GregAbel #FinanceExplained #CrayonCapital
+#WarrenBuffett #BerkshireHathaway #GregAbel #FinanceExplained #PencilCartel
 
 ---
 
