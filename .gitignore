@@ -1,6 +1,9 @@
 node_modules/
 **/node_modules/
 **/frames/
+**/peek/
+cues_*_*.json
+offscreen_*_*.json
 work_anim/
 chunk_out/
 chunks/

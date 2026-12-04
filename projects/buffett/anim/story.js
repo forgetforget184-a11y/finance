@@ -166,8 +166,8 @@
   /* 9 ─ 44.02–47.20  And now that he's gone, who's holding the keys—and what are they about */
   S(44.02, 47.2, (ctx, s) => {
     CC.spot(ctx, 960, FL, { w: 420 });
-    CC.actor(ctx, s, abel, { x: 820, y: FL, s: 1.45, pose: 'hold', expr: 'confident', hold: c => P.document(c, 0, 0, { s: 0.75 }) }, [
-      { at: 0, slideIn: 'right', dur: 0.45 }, { at: 0.85, pose: 'pointUp', cue: 'ding' }
+    CC.actor(ctx, s, abel, { x: 820, y: FL, s: 1.45, pose: 'hold', expr: 'confident' }, [
+      { at: 0, slideIn: 'right', dur: 0.45, hold: c => P.document(c, 0, 0, { s: 0.75 }) }, { at: 0.85, pose: 'pointUp', hold: null, cue: 'ding' }
     ]);
     CC.callout(ctx, 'WHO HOLDS THE KEYS?', 960, 175, s.lt, 0.3, { size: 70, maxW: 1300 });
   }, { cam: CC.cam.punch(820, 470, 1.28, 0.45) });
@@ -279,7 +279,7 @@
     CC.actor(ctx, s, barber, { x: 860, y: FL, s: 1.3, pose: 'idle', expr: 'neutral', look: -0.5 }, [
       { at: 0.85, pose: 'shrug', expr: 'curious' }
     ]);
-  }, { cam: CC.cam.punch(480, 480, 1.26, 0.35) });
+  });
   /* 20 ─ 86.72–89.92  Soon they've got machines in multiple barbershops. */
   S(86.72, 89.92, (ctx, s) => {
     CC.bg(ctx, PAL.rose, { floor: FL });
@@ -351,7 +351,7 @@
     CC.actor(ctx, s, barber, { x: 860, y: FL, s: 1.3, pose: 'idle', expr: 'neutral', look: -0.5 }, [
       { at: 0.85, pose: 'shrug', expr: 'curious' }
     ]);
-  }, { cam: CC.cam.punch(480, 480, 1.26, 0.35) });
+  });
   /* 26 ─ 112.15–117.81  A year later, he sells the whole pinball route for twelve hundred doll */
   S(112.15, 117.81, (ctx, s) => {
     drawSplit(ctx, PAL.beige, PAL.paper);
@@ -542,7 +542,7 @@
     CC.actor(ctx, s, stanton, { x: 860, y: FL, s: 1.3, pose: 'idle', expr: 'neutral', look: -0.5 }, [
       { at: 0.85, pose: 'shrug', expr: 'curious' }
     ]);
-  }, { cam: CC.cam.punch(480, 480, 1.26, 0.35) });
+  });
   /* 44 ─ 193.99–195.38  The CEO, Seabury Stanton, wants him gone. */
   S(193.99, 195.38, (ctx, s) => {
     CC.bg(ctx, PAL.rose, { floor: FL });
@@ -606,7 +606,7 @@
     CC.actor(ctx, s, stanton, { x: 860, y: FL, s: 1.3, pose: 'idle', expr: 'neutral', look: -0.5 }, [
       { at: 0.85, pose: 'shrug', expr: 'curious' }
     ]);
-  }, { cam: CC.cam.punch(480, 480, 1.26, 0.35) });
+  });
   /* 50 ─ 212.75–215.88  "Twelve and a half cents? Really?" */
   S(212.75, 215.88, (ctx, s) => {
     drawSplit(ctx, PAL.beige, PAL.paper);
@@ -957,7 +957,7 @@
       { at: 0.85, pose: 'shrug', expr: 'curious' }
     ]);
     CC.callout(ctx, '$160 BILLION PLEDGE', 960, 175, s.lt, 0.2, { size: 66, maxW: 1200 });
-  }, { cam: CC.cam.punch(480, 480, 1.26, 0.35) });
+  });
   /* 80 ─ 396.57–408.53  Even when he's worth more than entire countries, he still lives in the */
   S(396.57, 408.53, (ctx, s) => {
     CC.bg(ctx, PAL.rose, { floor: FL });
@@ -1220,7 +1220,7 @@
       { at: 0.85, pose: 'shrug', expr: 'curious' }
     ]);
     CC.callout(ctx, '$377.4 BILLION', 960, 175, s.lt, 0.2, { size: 70, maxW: 1100 });
-  }, { cam: CC.cam.punch(480, 480, 1.26, 0.35) });
+  });
   /* 104 ─ 543.19–545.39  Here's the math nobody on CNBC mentions. */
   S(543.19, 545.39, (ctx, s) => {
     CC.bg(ctx, PAL.rose, { floor: FL });
@@ -1955,7 +1955,7 @@
     CC.actor(ctx, s, ws, { x: 860, y: FL, s: 1.3, pose: 'idle', expr: 'neutral', look: -0.5 }, [
       { at: 0.85, pose: 'shrug', expr: 'curious' }
     ]);
-  }, { cam: CC.cam.punch(480, 480, 1.26, 0.35) });
+  });
   /* 170 ─ 936.49–947.12  Luckily for Abel, Berkshire's dual-class share structure gives insider */
   S(936.49, 947.12, (ctx, s) => {
     drawSplit(ctx, PAL.beige, PAL.paper);

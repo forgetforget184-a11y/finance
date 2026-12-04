@@ -3,7 +3,15 @@ import { chromium } from 'playwright-core';
 import fs from 'fs'; import path from 'path';
 const dir = process.argv[2]; const sel = process.argv[3] || 'all';
 const out = path.join(dir, 'peek'); fs.mkdirSync(out, { recursive: true });
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || '/usr/local/bin/chromium',
+function findChromium() {
+  if (process.env.PW_CHROMIUM && fs.existsSync(process.env.PW_CHROMIUM)) return process.env.PW_CHROMIUM;
+  for (const p of ['/usr/local/bin/chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome']) {
+    if (fs.existsSync(p)) return p;
+  }
+  return undefined;
+}
+const EXE = findChromium();
+const b = await chromium.launch({ ...(EXE ? { executablePath: EXE } : {}),
   args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--disable-dev-shm-usage'] });
 const page = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 let cur = -1;

@@ -108,10 +108,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install ffmpeg & Playwright Chromium
         run: |
@@ -173,7 +173,7 @@ jobs:
 
       - name: Install ffmpeg & Python audio deps
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg python3-numpy python3-scipy
+          sudo apt-get update && sudo apt-get install -y ffmpeg python3-numpy python3-scipy python3-pil
 
       - name: Download all 24 worker chunks
         uses: actions/download-artifact@v4

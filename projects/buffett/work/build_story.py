@@ -114,8 +114,8 @@ def make_shot_body(i, start, end, text):
     CC.callout(ctx, 'MARKET BARELY FLINCHED', 1120, 175, s.lt, 0.4, { size: 62, maxW: 900 });""", ""
     if i == 8:
         return """    CC.spot(ctx, 960, FL, { w: 420 });
-    CC.actor(ctx, s, abel, { x: 820, y: FL, s: 1.45, pose: 'hold', expr: 'confident', hold: c => P.document(c, 0, 0, { s: 0.75 }) }, [
-      { at: 0, slideIn: 'right', dur: 0.45 }, { at: 0.85, pose: 'pointUp', cue: 'ding' }
+    CC.actor(ctx, s, abel, { x: 820, y: FL, s: 1.45, pose: 'hold', expr: 'confident' }, [
+      { at: 0, slideIn: 'right', dur: 0.45, hold: c => P.document(c, 0, 0, { s: 0.75 }) }, { at: 0.85, pose: 'pointUp', hold: null, cue: 'ding' }
     ]);
     CC.callout(ctx, 'WHO HOLDS THE KEYS?', 960, 175, s.lt, 0.3, { size: 70, maxW: 1300 });""", ", { cam: CC.cam.punch(820, 470, 1.28, 0.45) }"
 
@@ -245,7 +245,7 @@ def make_shot_body(i, start, end, text):
         lines.append(f"    {callout_code}")
 
     opt = ""
-    if i % 6 == 0 and dur >= 1.5:
+    if i % 6 == 0 and dur >= 1.5 and "CC.coinJar" not in prop_code:
         opt = ", { cam: CC.cam.punch(480, 480, 1.26, 0.35) }"
     elif i % 10 == 0:
         opt = ", { whip: 'right' }"
