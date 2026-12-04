@@ -1,4 +1,3 @@
-[HOOK]
 This is Berkshire Hathaway.
 A one-point-two-trillion-dollar empire sitting on three hundred seventy-seven billion dollars in pure cash.
 That's more cash than Apple, Microsoft, or almost any government treasury on Earth.
@@ -9,8 +8,6 @@ Wait—wasn't this just a guy from Nebraska who bought Coke and insurance?
 How did a ninety-six-year-old man turn a dying shirt factory into a three-hundred-seventy-seven-billion-dollar fortress?
 And now that he's gone, who's holding the keys—and what are they about to buy?
 Well, it all started with a kid in Omaha who hated losing.
-
-[CHAPTER: The Kid Who Invented a Boss]
 Nineteen forties, Omaha, Nebraska.
 Warren Buffett grows up obsessed with one thing: numbers.
 While other kids collect baseball cards, he memorizes city populations and tracks stock prices on a chalkboard.
@@ -30,8 +27,6 @@ A year later, he sells the whole pinball route for twelve hundred dollars.
 That's the whole Buffett playbook before he can even drive: spend cheap, protect the cash, and never get emotionally attached to a bad deal.
 Except once.
 And that one mistake is about to accidentally build his empire.
-
-[CHAPTER: The Twelve-Cent Grudge]
 Nineteen fifty-one.
 A twenty-year-old Warren takes a train to Washington, D.C., on a Saturday morning.
 He walks up to the locked front door of a tiny insurance company called GEICO and bangs on the glass.
@@ -59,8 +54,6 @@ Later, Buffett calls buying that textile mill the dumbest trade of his life.
 It bleeds cash for years.
 For a guy who preaches cold, rational investing, getting trapped in a dying shirt factory out of pure spite is generally considered not ideal.
 Yet that petty twelve-cent grudge gives him the corporate shell he'll use for the next sixty years.
-
-[CHAPTER: The Magic Piggy Bank]
 Once Buffett stops trying to fix looms and starts using GEICO's insurance float to buy real businesses, things get weird fast.
 Nineteen sixty-three.
 A con man named Tino De Angelis fills giant New Jersey storage tanks with seawater, floats a thin layer of salad oil on top, and tricks inspectors into signing off on a hundred fifty million dollars in fake loans.
@@ -96,8 +89,6 @@ By year ten, the S&P five hundred is up one hundred twenty-five percent.
 The hedge funds? Twenty-two percent, eaten alive by their own fees.
 Girls Inc. of Omaha walks away with two-point-two million dollars for charity.
 Buffett wins without lifting a finger.
-
-[CHAPTER: Filling the Vault]
 Then, in the mid-twenty-twenties, something strange happens.
 The stock market goes on an AI-fueled tear.
 Every tech stock on Wall Street trades at nosebleed prices.
@@ -120,8 +111,6 @@ He knows he won't be around for the next crash.
 And he refuses to hand his successor a company drowning in debt or trapped in overpriced AI hype.
 So he builds the biggest financial bunker in corporate history.
 Which leads to the question that kept Wall Street awake all year: who actually gets the keys?
-
-[CHAPTER: The Quiet Operator]
 Meet Greg Abel.
 If you pass Greg Abel in an airport, you'd assume he's an accountant from the Midwest.
 Because, well, he started as an accountant from Edmonton, Alberta.
@@ -140,8 +129,6 @@ He builds power plants, squeezes costs out of railroads, and runs real-world mac
 Wall Street assumes Abel will be terrified to touch Buffett's three-hundred-seventy-seven-billion-dollar pile.
 "He's just a caretaker. He'll sit on Treasuries forever."
 They couldn't have been more wrong.
-
-[CHAPTER: The First Moves]
 In February twenty twenty-six, Greg Abel publishes his very first annual shareholder letter as CEO.
 He makes one thing crystal clear.
 Berkshire's goal isn't to become a giant savings account—it wants to own productive businesses.
@@ -162,8 +149,6 @@ Abel respects the rules, but he isn't living in a museum.
 Yet even after spending tens of billions, Berkshire still has three hundred seventy-seven point four billion dollars sitting in the vault.
 Why on Earth do they still need that much cash?
 Because there's a ticking time bomb inside Warren Buffett's will.
-
-[CHAPTER: The Billion-Dollar Clock]
 At the time of his death, Warren Buffett's personal fortune is roughly one hundred sixty billion dollars—almost all of it in Berkshire Hathaway stock.
 Years ago, he pledged to give away over ninety-nine percent of it.
 Under his testamentary trust, his three children now have a strict legal deadline.
@@ -184,8 +169,6 @@ Activist sharks are already circling that three-hundred-seventy-seven-billion-do
 "Why are you hoarding all this cash? Pay us a dividend!"
 Luckily for Abel, Berkshire's dual-class share structure gives insiders massive voting control, making a hostile takeover nearly impossible.
 Still, without the Oracle of Omaha on stage every May, the quarterly pressure from Wall Street is about to get brutal.
-
-[CHAPTER: What Happens Next]
 Right now, the internet is drowning in Buffett nostalgia.
 Old clips of him laughing with Charlie Munger are pulling millions of views.
 Memes about living to ninety-six on Cherry Coke and McDonald's are everywhere.
@@ -201,8 +184,6 @@ With three hundred seventy-seven billion dollars ready overnight, Greg Abel beco
 "Good. Tell them our phone line is open."
 That is the entire post-Buffett bet in one conversation.
 Either Berkshire Hathaway becomes a slow, bureaucratic conglomerate pressured by Wall Street into paying out its cash, or Greg Abel uses that three-hundred-seventy-seven-billion-dollar war chest to buy the next generation of American giants at fire-sale prices.
-
-[ENDING]
 So where does that leave Berkshire Hathaway today?
 Warren Buffett spent sixty years planting the biggest financial oak tree in American history, ignoring every hype cycle from dot-com stocks to crypto.
 Everyone assumed that the moment he was gone, the tree would wither.
