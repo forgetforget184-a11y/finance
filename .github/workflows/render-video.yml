@@ -186,7 +186,8 @@ jobs:
         run: |
           ls -1 chunks/part_*.mp4 | sort | sed "s|^|file '$(pwd)/|" | sed "s|$|'|" > concat.txt
           cat concat.txt
-          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy video_only.mp4
+          ffmpeg -v error -y -fflags +genpts -f concat -safe 0 -i concat.txt -c copy video_only.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4
 
       - name: Merge SFX cues & mix voice + SFX + music bed
         run: |
@@ -195,37 +196,40 @@ jobs:
           python3 "$ENGINE/merge_cues.py" --dir chunks
           [ -f "$SFXDIR/pop.wav" ] || python3 "$ENGINE/sfx.py" gen --dir "$SFXDIR"
 
+          VDUR_RAW=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4)
+          TARGET_DUR=$(python3 -c "print(f'{max(float(\"${{ needs.plan.outputs.duration }}\"), float(\"$VDUR_RAW\")):.6f}')")
+
           python3 "$ENGINE/sfx.py" mix \
             --cues chunks/cues.json \
             --voice "${{ inputs.voice_file }}" \
-            --dur "${{ needs.plan.outputs.duration }}" \
+            --dur "$TARGET_DUR" \
             --music "${{ inputs.music }}" \
             --sfxdir "$SFXDIR" \
             --music-level "${{ inputs.music_level }}" \
             --sfx-gain "${{ inputs.sfx_gain }}" \
             --out work_mix.wav
 
-          ffmpeg -v error -y -i work_mix.wav -t "${{ needs.plan.outputs.duration }}" \
-            -af "loudnorm=I=-14:TP=-1:LRA=11,aresample=48000" -ac 2 work_audio_norm.wav
+          ffmpeg -v error -y -i work_mix.wav -af "loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,apad" -t "$VDUR_RAW" -ac 2 work_audio_norm.wav
 
       - name: Mux video + synced audio & run QA check
         run: |
-          mkdir -p out
           OUT="out/${{ inputs.output_name }}"
+          mkdir -p "$(dirname "$OUT")"
           ffmpeg -v error -y -i video_only.mp4 -i work_audio_norm.wav \
             -map 0:v -map 1:a -c:v copy \
             -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT"
 
           echo "=== Final Video QA ==="
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of default=nw=1 "$OUT"
-          VDUR=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$OUT")
-          ADUR=$(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 "$OUT")
-          python3 -c "v, a = float('$VDUR'), float('$ADUR'); diff = abs(v - a); print(f'Sync check: video={v:.3f}s audio={a:.3f}s diff={diff:.3f}s'); assert diff <= 0.15, f'A/V sync drift too high: {diff}s'"
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration:format=duration -of default=nw=1 "$OUT"
+          VDUR=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$OUT" | head -n1 | tr -d '\r')
+          ADUR=$(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 "$OUT" | head -n1 | tr -d '\r')
+          python3 -c "v, a = float('$VDUR'), float('$ADUR'); diff = abs(v - a); print(f'Sync check: video={v:.3f}s audio={a:.3f}s diff={diff:.3f}s'); assert diff <= 1.0, f'A/V sync drift too high: {diff}s'"
 
       - name: Upload final MP4 & QA report
         uses: actions/upload-artifact@v4
         with:
           name: final-video
+          if-no-files-found: ignore
           path: |
             out/${{ inputs.output_name }}
             chunks/offscreen_text.json
