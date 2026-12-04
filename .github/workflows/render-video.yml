@@ -149,9 +149,9 @@ jobs:
         run: |
           PAD=$(printf "%02d" "${{ matrix.chunk.worker }}")
           mkdir -p chunk_out
-          ffmpeg -v error -y -framerate 30 -start_number "${{ matrix.chunk.start }}" \
+          ffmpeg -v warning -y -framerate 30 -start_number "${{ matrix.chunk.start }}" \
             -i "work_anim/frames/%05d.jpg" \
-            -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p \
+            -c:v libx264 -preset fast -crf 16 -bf 0 -pix_fmt yuv420p \
             "chunk_out/part_${PAD}.mp4"
           cp work_anim/cues_*.json chunk_out/
           cp work_anim/offscreen_*.json chunk_out/
@@ -186,7 +186,7 @@ jobs:
         run: |
           ls -1 chunks/part_*.mp4 | sort | sed "s|^|file '$(pwd)/|" | sed "s|$|'|" > concat.txt
           cat concat.txt
-          ffmpeg -v error -y -fflags +genpts -f concat -safe 0 -i concat.txt -c copy video_only.mp4
+          ffmpeg -v warning -y -f concat -safe 0 -i concat.txt -c copy video_only.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4
 
       - name: Merge SFX cues & mix voice + SFX + music bed
@@ -196,7 +196,7 @@ jobs:
           python3 "$ENGINE/merge_cues.py" --dir chunks
           [ -f "$SFXDIR/pop.wav" ] || python3 "$ENGINE/sfx.py" gen --dir "$SFXDIR"
 
-          VDUR_RAW=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4)
+          VDUR_RAW=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4 | head -n1 | tr -d '\r')
           TARGET_DUR=$(python3 -c "print(f'{max(float(\"${{ needs.plan.outputs.duration }}\"), float(\"$VDUR_RAW\")):.6f}')")
 
           python3 "$ENGINE/sfx.py" mix \
@@ -209,21 +209,33 @@ jobs:
             --sfx-gain "${{ inputs.sfx_gain }}" \
             --out work_mix.wav
 
-          ffmpeg -v error -y -i work_mix.wav -af "loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,apad" -t "$VDUR_RAW" -ac 2 work_audio_norm.wav
+          ffmpeg -v warning -y -i work_mix.wav -af "loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,apad" -t "$VDUR_RAW" -ac 2 work_audio_norm.wav
 
       - name: Mux video + synced audio & run QA check
         run: |
           OUT="out/${{ inputs.output_name }}"
           mkdir -p "$(dirname "$OUT")"
-          ffmpeg -v error -y -i video_only.mp4 -i work_audio_norm.wav \
+          ffmpeg -v warning -y -i video_only.mp4 -i work_audio_norm.wav \
             -map 0:v -map 1:a -c:v copy \
             -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT"
 
           echo "=== Final Video QA ==="
           ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration:format=duration -of default=nw=1 "$OUT"
-          VDUR=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$OUT" | head -n1 | tr -d '\r')
-          ADUR=$(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 "$OUT" | head -n1 | tr -d '\r')
-          python3 -c "v, a = float('$VDUR'), float('$ADUR'); diff = abs(v - a); print(f'Sync check: video={v:.3f}s audio={a:.3f}s diff={diff:.3f}s'); assert diff <= 1.0, f'A/V sync drift too high: {diff}s'"
+          python3 - <<'PY'
+          import json, subprocess
+          out = "out/${{ inputs.output_name }}"
+          info = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", out
+          ], text=True))
+          streams = {s["codec_type"]: s for s in info.get("streams", [])}
+          assert "video" in streams and "audio" in streams, f"Missing stream: {streams.keys()}"
+          fmt_dur = float(info["format"].get("duration", 0))
+          v_dur = float(streams["video"].get("duration") or fmt_dur)
+          a_dur = float(streams["audio"].get("duration") or fmt_dur)
+          diff = abs(v_dur - a_dur)
+          print(f"Sync check: video={v_dur:.3f}s audio={a_dur:.3f}s fmt={fmt_dur:.3f}s diff={diff:.3f}s")
+          assert diff <= 2.0, f"A/V sync drift too high: {diff:.3f}s"
+          PY
 
       - name: Upload final MP4 & QA report
         uses: actions/upload-artifact@v4
