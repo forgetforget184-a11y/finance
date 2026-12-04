@@ -282,9 +282,11 @@ Deliver `out/<Title>.mp4` plus the contact sheet. Summarise the shot count, runt
 ---
 
 ## Thumbnail formula
-Generate at 1280×720 with an image model (the only place AI images are used):
-- Prompt prefix: `flat 2D crayon doodle, big round white head stick figure, dot eyes, thick black outlines, muted flat background, finance explainer, Crayon Capital style`.
-- Left: the protagonist with a strong expression. Right: the key number or verdict in giant handwritten text ("$65 BILLION", "FRAUD").
+Generate at 1280×720 with an image model (the only place AI images are used), following the `@Crayon_Capital` house formula:
+- Prompt prefix: `2D thick-outlined cartoon finance explainer thumbnail, Crayon Capital / OverSimplified style, dark moody charcoal-navy background with subtle crimson and emerald glows and faint financial chart lines`.
+- **Top banner text:** Massive bold all-caps white sans-serif headline with thick black outline (`1–3 words`, e.g., `"$377 BILLION"`, `"$65 BILLION"`), paired with a sharp tilted bright **RED rectangular badge** (`"WHAT NOW?"`, `"FAKE"`, `"WHO TAKES OVER?"`).
+- **Bottom-left observer mascot:** Smaller 2D stick-body cartoon character (brown hair, rectangular glasses, brown jacket, white shirt, **red bow tie**) looking shocked with wide eyes and open mouth.
+- **Center-right centerpiece:** The subject (big round white head, dot eyes, filled hair cap, suit) standing in front of an overflowing bank vault / cash stacks / glowing jagged stock chart and thin red connection strings linking 3–4 simple topic icons (never name real living/historical individuals in image prompts if safety filters block them; describe visually instead).
 
 ---
 
