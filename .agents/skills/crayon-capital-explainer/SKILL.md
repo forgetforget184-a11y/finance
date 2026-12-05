@@ -22,7 +22,8 @@ description: Create Crayon Capital-style finance/business explainer YouTube vide
 
 ## Rules
 - Ideas, characters and shots are always original. Never recreate another creator's video shot for shot.
-- No burned-in captions unless the user asks (`TM.CAPTIONS=false`).
+- No burned-in captions unless the user asks (`TM.CAPTIONS=false` — always export `voice.vtt` for YouTube CC instead of burning captions that collide with YouTube's player controls and auto-CC).
+- **Zero repetitive template loops:** Never generate 50+ shots using the same 2-character standing layout. Vary framing across full-screen charts, newspapers, black emphasis cards, close-up face punch-ins, split-screens, and bespoke environment scenes (office desks, server rooms, courtrooms, warehouses).
 - **Audio levels:** the music bed sits at **15 % of the gated voice RMS (≈ −16.5 dB)**, allowed range 10–20 % (`--music-level 0.10–0.20`; `sfx.py` clamps anything outside that range), and is further ducked under speech. SFX peaks are capped at 40 % of the voice peak. `sfx.py mix` enforces both and prints the measured levels.
 - Send a contact sheet (one frame per shot) before the full render, and wait for the user's go-ahead.
 - Keep the user informed with a task list.

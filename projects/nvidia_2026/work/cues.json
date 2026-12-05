@@ -1,0 +1,522 @@
+[
+ [
+  0.2,
+  0.88,
+  "This is Nvidia."
+ ],
+ [
+  0.88,
+  8.06,
+  "A few months ago, it was the undisputed king of the three-trillion-dollar AI boom."
+ ],
+ [
+  8.06,
+  10.65,
+  "Every fund manager on Wall Street owned it."
+ ],
+ [
+  10.65,
+  13.37,
+  "Every tech giant begged for its chips."
+ ],
+ [
+  13.37,
+  15.65,
+  "Then, in December twenty twenty-six, Nvidia quietly dropped a bomb on the SEC."
+ ],
+ [
+  15.65,
+  19.29,
+  "It couldn't file its quarterly financial report on time."
+ ],
+ [
+  19.29,
+  24.08,
+  "Wait\u2014a multi-trillion-dollar tech giant forgot how to count its own money?"
+ ],
+ [
+  24.08,
+  26.81,
+  "Not quite."
+ ],
+ [
+  26.81,
+  29.66,
+  "Its own auditors at PwC basically said: you can't rely on our old reports anymore."
+ ],
+ [
+  29.66,
+  32.34,
+  "\"Wait, did Nvidia actually cook the books?\""
+ ],
+ [
+  32.34,
+  36.12,
+  "\"Calm down. Maybe they just misplaced a receipt.\""
+ ],
+ [
+  36.12,
+  39.99,
+  "\"A receipt for billions of dollars in smuggled AI chips?\""
+ ],
+ [
+  39.99,
+  46.24,
+  "In just three weeks, Nvidia's CEO briefly resigned, came back, and got grilled for twelve straight hours by Congress."
+ ],
+ [
+  46.24,
+  54.22,
+  "So how did the world's most powerful chip company walk straight into a national security crisis?"
+ ],
+ [
+  54.22,
+  57.34,
+  "Well, it starts with a leather jacket and a massive ego."
+ ],
+ [
+  57.34,
+  60.11,
+  "Let's rewind to how Nvidia became untouchable."
+ ],
+ [
+  60.11,
+  62.5,
+  "For years, Nvidia didn't make AI brains."
+ ],
+ [
+  62.5,
+  67.55,
+  "It made graphics cards for teenagers playing Call of Duty."
+ ],
+ [
+  67.55,
+  68.57,
+  "\"Look Mom, realistic shadows!\""
+ ],
+ [
+  68.57,
+  70.62,
+  "\"Go to bed, Kevin.\""
+ ],
+ [
+  70.62,
+  73.96,
+  "Then in twenty twelve, AI researchers realized something weird."
+ ],
+ [
+  73.96,
+  81.79,
+  "Those exact same gaming chips could train artificial intelligence ten times faster than normal computer processors."
+ ],
+ [
+  81.79,
+  85.33,
+  "Nvidia's founder, Jensen Huang, spotted the wave before anyone else."
+ ],
+ [
+  85.33,
+  88.74,
+  "Instead of just selling chips, he built a software moat called CUDA."
+ ],
+ [
+  88.74,
+  96.92,
+  "If you wanted to build modern AI\u2014whether you were OpenAI, Google, Meta, or Elon Musk\u2014you didn't just buy Nvidia's hardware."
+ ],
+ [
+  96.92,
+  99.06,
+  "You had to write your code in Nvidia's language."
+ ],
+ [
+  99.06,
+  107.44,
+  "By twenty twenty-four, Nvidia controlled roughly eighty to ninety percent of the AI chip market."
+ ],
+ [
+  107.44,
+  112.96,
+  "Every time a tech giant built a data center, Nvidia printed money."
+ ],
+ [
+  112.96,
+  115.44,
+  "Not millions. Hundreds of billions."
+ ],
+ [
+  115.44,
+  117.08,
+  "The stock went vertical."
+ ],
+ [
+  117.08,
+  118.48,
+  "Employees became overnight multimillionaires."
+ ],
+ [
+  118.48,
+  120.23,
+  "\"Wait, you're a twenty-six-year-old software engineer?\""
+ ],
+ [
+  120.23,
+  124.72,
+  "\"Yep. Bought a Lamborghini Tuesday.\""
+ ],
+ [
+  124.72,
+  127.86,
+  "Inside Silicon Valley, Jensen Huang was treated like a rock star."
+ ],
+ [
+  127.86,
+  137.35,
+  "He wore a black leather jacket on stage, signed women's chests at tech conferences, and told everyone AI was the next industrial revolution."
+ ],
+ [
+  137.35,
+  140.0,
+  "And Wall Street didn't ask a single uncomfortable question."
+ ],
+ [
+  140.0,
+  143.76,
+  "Because when a stock goes up a thousand percent, nobody reads the footnotes."
+ ],
+ [
+  143.76,
+  147.8,
+  "Until one tiny problem in Asia blew the whole thing wide open."
+ ],
+ [
+  147.8,
+  152.22,
+  "See, there was one customer Nvidia wasn't allowed to sell its best AI chips to: China."
+ ],
+ [
+  152.22,
+  157.03,
+  "The U.S. government put strict export bans in place."
+ ],
+ [
+  157.03,
+  163.0,
+  "Washington's rule was simple: American AI chips cannot train foreign military AI."
+ ],
+ [
+  163.0,
+  163.35,
+  "Nvidia's response?"
+ ],
+ [
+  163.35,
+  166.61,
+  "\"Fine. We'll just design slightly slower chips for China.\""
+ ],
+ [
+  166.61,
+  174.74,
+  "Every time Washington tightened the ban, Nvidia tweaked the specs just enough to slip right underneath the legal limit."
+ ],
+ [
+  174.74,
+  180.32,
+  "It was like a speed limit sign that said fifty-five, and Nvidia drove fifty-four point nine."
+ ],
+ [
+  180.32,
+  184.99,
+  "Washington got annoyed."
+ ],
+ [
+  184.99,
+  187.88,
+  "Meanwhile, a massive gray market exploded overseas."
+ ],
+ [
+  187.88,
+  196.14,
+  "Reports surfaced of middlemen buying Nvidia servers in places like Singapore and Malaysia, stripping out the chips, and quietly routing them across borders."
+ ],
+ [
+  196.14,
+  201.37,
+  "\"Sir, why does this tiny warehouse in Malaysia need ten thousand AI supercomputers?\""
+ ],
+ [
+  201.37,
+  205.28,
+  "\"Um... we really like high-definition Minecraft?\""
+ ],
+ [
+  205.28,
+  206.99,
+  "For two years, investors shrugged it off."
+ ],
+ [
+  206.99,
+  214.67,
+  "As long as the revenue kept climbing, nobody cared who was actually plugging in those servers."
+ ],
+ [
+  214.67,
+  217.28,
+  "Then came November twenty twenty-six."
+ ],
+ [
+  217.28,
+  222.2,
+  "And the story stopped being about chips\u2014and turned into a soap opera."
+ ],
+ [
+  222.2,
+  224.93,
+  "Out of nowhere, headlines exploded across Wall Street."
+ ],
+ [
+  224.93,
+  229.07,
+  "Jensen Huang suddenly stepped down as CEO in November after admitting to extramarital affairs."
+ ],
+ [
+  229.07,
+  232.35,
+  "Wait\u2014Wall Street has seen CEOs survive scandals before."
+ ],
+ [
+  232.35,
+  236.05,
+  "So why did Washington immediately hit the panic button?"
+ ],
+ [
+  236.05,
+  245.65,
+  "Because one of those relationships involved a woman named Alice Huang\u2014who U.S. officials suspected had ties to Chinese intelligence."
+ ],
+ [
+  245.65,
+  249.67,
+  "Suddenly, Congress wasn't asking about quarterly earnings anymore."
+ ],
+ [
+  249.67,
+  257.33,
+  "They were asking whether America's most important technology company had been compromised from the inside."
+ ],
+ [
+  257.33,
+  260.85,
+  "\"Hold on. The guy running our entire AI supply chain might have a security leak?\""
+ ],
+ [
+  260.85,
+  263.58,
+  "\"Relax, the board already put him back in charge.\""
+ ],
+ [
+  263.58,
+  265.27,
+  "\"They put him BACK?!\""
+ ],
+ [
+  265.27,
+  271.91,
+  "Yes. Under intense behind-the-scenes pressure, Nvidia's board actually reinstated him."
+ ],
+ [
+  271.91,
+  275.09,
+  "If lawmakers were suspicious before, reinstating him poured gasoline on a nuclear fire."
+ ],
+ [
+  275.09,
+  280.22,
+  "Within days, Jensen Huang was hauled up to Capitol Hill."
+ ],
+ [
+  280.22,
+  285.88,
+  "For nearly twelve brutal hours, senators grilled him on live television."
+ ],
+ [
+  285.88,
+  289.38,
+  "Were Nvidia chips illegally diverted to China?"
+ ],
+ [
+  289.38,
+  291.23,
+  "Did his personal life create a national security blind spot?"
+ ],
+ [
+  291.23,
+  296.8,
+  "Who inside Nvidia actually knew where those billions of dollars of GPUs were ending up?"
+ ],
+ [
+  296.8,
+  300.16,
+  "Huang pushed back hard\u2014and then, days later, the accounting bomb dropped."
+ ],
+ [
+  300.16,
+  308.1,
+  "In early December twenty twenty-six, Nvidia officially delayed its Form ten-Q financial filing."
+ ],
+ [
+  308.1,
+  312.47,
+  "On Wall Street, delaying a ten-Q is the corporate equivalent of screaming \"fire\" inside a crowded theater."
+ ],
+ [
+  312.47,
+  316.47,
+  "You don't delay your numbers because your printer jammed."
+ ],
+ [
+  316.47,
+  322.19,
+  "You delay your numbers when the accountants refuse to sign them."
+ ],
+ [
+  322.19,
+  328.17,
+  "And look at the exact words Nvidia put in its filing: it admitted to \"material weaknesses\" in its internal controls."
+ ],
+ [
+  328.17,
+  338.0,
+  "Even worse, it said senior management failed to \"set an appropriate tone\" or properly disclose potential conflicts of interest."
+ ],
+ [
+  338.0,
+  339.56,
+  "And then came the knockout punch."
+ ],
+ [
+  339.56,
+  344.84,
+  "Nvidia revealed that previous internal control reports from its big-four auditor, PwC, could \"no longer be relied upon.\""
+ ],
+ [
+  344.84,
+  352.54,
+  "Wait\u2014let's translate that from Wall Street lawyer-speak into plain English."
+ ],
+ [
+  352.54,
+  361.16,
+  "\"No longer be relied upon\" means the people hired to double-check the company's safety rails just admitted the rails weren't actually attached."
+ ],
+ [
+  361.16,
+  363.96,
+  "Nvidia's stock plunged."
+ ],
+ [
+  363.96,
+  372.17,
+  "Overnight, hundreds of billions of dollars in market value evaporated while panicked analysts scrambled to figure out what comes next."
+ ],
+ [
+  372.17,
+  375.13,
+  "Could the SEC launch a formal investigation?"
+ ],
+ [
+  375.13,
+  377.9,
+  "Would institutional pension funds be forced to dump the stock?"
+ ],
+ [
+  377.9,
+  381.45,
+  "Or was this just messy governance inside a company that grew too big, too fast?"
+ ],
+ [
+  381.45,
+  389.98,
+  "To understand why this matters so much to you, look at what happened the last time a market darling hid behind weak internal controls."
+ ],
+ [
+  389.98,
+  402.02,
+  "In two thousand one, Enron had the smartest executives in America and a Big Five auditor signing off on everything\u2014until one missed filing unraveled a sixty-three-billion-dollar empire."
+ ],
+ [
+  402.02,
+  407.43,
+  "Now, nobody is saying Nvidia is Enron."
+ ],
+ [
+  407.43,
+  410.55,
+  "Nvidia actually sells real, insanely valuable silicon that the entire AI industry desperately needs."
+ ],
+ [
+  410.55,
+  414.29,
+  "In fact, that's the entire paradox."
+ ],
+ [
+  414.29,
+  416.96,
+  "Big Tech can't just boycott Nvidia tomorrow."
+ ],
+ [
+  416.96,
+  422.92,
+  "Microsoft, Google, Meta, and Amazon still need millions of GPUs to stay alive in the AI race."
+ ],
+ [
+  422.92,
+  425.32,
+  "\"Should we cancel our Nvidia order?\""
+ ],
+ [
+  425.32,
+  428.37,
+  "\"Sure\u2014unless you want our AI to run on a toaster.\""
+ ],
+ [
+  428.37,
+  433.52,
+  "So Wall Street is stuck in the weirdest standoff in market history."
+ ],
+ [
+  433.52,
+  437.67,
+  "On one side, you have the most profitable hardware monopoly on Earth."
+ ],
+ [
+  437.67,
+  449.11,
+  "On the other side, you have delayed SEC filings, an auditor backing away from past reports, angry lawmakers in Washington, and a CEO who just survived twelve hours under oath."
+ ],
+ [
+  449.11,
+  449.68,
+  "So what happens next?"
+ ],
+ [
+  449.68,
+  461.15,
+  "Either Nvidia cleans house, tightens its compliance, and proves this was just an embarrassing governance scare\u2014making the December crash look like a massive buying dip."
+ ],
+ [
+  461.15,
+  471.06,
+  "Or regulators dig deeper into those missing controls and overseas chip routes\u2014turning a three-trillion-dollar miracle into the biggest corporate scandal of the twenty-twenties."
+ ],
+ [
+  471.06,
+  478.54,
+  "Right now, even Wall Street's smartest hedge funds don't know which door opens next."
+ ],
+ [
+  478.54,
+  486.35,
+  "One thing is for sure: when a three-trillion-dollar company says \"don't trust our old paperwork,\" everybody suddenly starts reading the fine print."
+ ]
+]

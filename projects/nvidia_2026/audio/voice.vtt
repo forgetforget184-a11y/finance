@@ -1,0 +1,418 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:00.880
+This is Nvidia.
+
+2
+00:00:00.880 --> 00:00:08.060
+A few months ago, it was the undisputed king of the three-trillion-dollar AI boom.
+
+3
+00:00:08.060 --> 00:00:10.650
+Every fund manager on Wall Street owned it.
+
+4
+00:00:10.650 --> 00:00:13.370
+Every tech giant begged for its chips.
+
+5
+00:00:13.370 --> 00:00:15.650
+Then, in December twenty twenty-six, Nvidia quietly dropped a bomb on the SEC.
+
+6
+00:00:15.650 --> 00:00:19.290
+It couldn't file its quarterly financial report on time.
+
+7
+00:00:19.290 --> 00:00:24.080
+Wait—a multi-trillion-dollar tech giant forgot how to count its own money?
+
+8
+00:00:24.080 --> 00:00:26.810
+Not quite.
+
+9
+00:00:26.810 --> 00:00:29.660
+Its own auditors at PwC basically said: you can't rely on our old reports anymore.
+
+10
+00:00:29.660 --> 00:00:32.340
+"Wait, did Nvidia actually cook the books?"
+
+11
+00:00:32.340 --> 00:00:36.120
+"Calm down. Maybe they just misplaced a receipt."
+
+12
+00:00:36.120 --> 00:00:39.990
+"A receipt for billions of dollars in smuggled AI chips?"
+
+13
+00:00:39.990 --> 00:00:46.240
+In just three weeks, Nvidia's CEO briefly resigned, came back, and got grilled for twelve straight hours by Congress.
+
+14
+00:00:46.240 --> 00:00:54.220
+So how did the world's most powerful chip company walk straight into a national security crisis?
+
+15
+00:00:54.220 --> 00:00:57.340
+Well, it starts with a leather jacket and a massive ego.
+
+16
+00:00:57.340 --> 00:01:00.110
+Let's rewind to how Nvidia became untouchable.
+
+17
+00:01:00.110 --> 00:01:02.500
+For years, Nvidia didn't make AI brains.
+
+18
+00:01:02.500 --> 00:01:07.550
+It made graphics cards for teenagers playing Call of Duty.
+
+19
+00:01:07.550 --> 00:01:08.570
+"Look Mom, realistic shadows!"
+
+20
+00:01:08.570 --> 00:01:10.620
+"Go to bed, Kevin."
+
+21
+00:01:10.620 --> 00:01:13.960
+Then in twenty twelve, AI researchers realized something weird.
+
+22
+00:01:13.960 --> 00:01:21.790
+Those exact same gaming chips could train artificial intelligence ten times faster than normal computer processors.
+
+23
+00:01:21.790 --> 00:01:25.330
+Nvidia's founder, Jensen Huang, spotted the wave before anyone else.
+
+24
+00:01:25.330 --> 00:01:28.740
+Instead of just selling chips, he built a software moat called CUDA.
+
+25
+00:01:28.740 --> 00:01:36.920
+If you wanted to build modern AI—whether you were OpenAI, Google, Meta, or Elon Musk—you didn't just buy Nvidia's hardware.
+
+26
+00:01:36.920 --> 00:01:39.060
+You had to write your code in Nvidia's language.
+
+27
+00:01:39.060 --> 00:01:47.440
+By twenty twenty-four, Nvidia controlled roughly eighty to ninety percent of the AI chip market.
+
+28
+00:01:47.440 --> 00:01:52.960
+Every time a tech giant built a data center, Nvidia printed money.
+
+29
+00:01:52.960 --> 00:01:55.440
+Not millions. Hundreds of billions.
+
+30
+00:01:55.440 --> 00:01:57.080
+The stock went vertical.
+
+31
+00:01:57.080 --> 00:01:58.480
+Employees became overnight multimillionaires.
+
+32
+00:01:58.480 --> 00:02:00.230
+"Wait, you're a twenty-six-year-old software engineer?"
+
+33
+00:02:00.230 --> 00:02:04.720
+"Yep. Bought a Lamborghini Tuesday."
+
+34
+00:02:04.720 --> 00:02:07.860
+Inside Silicon Valley, Jensen Huang was treated like a rock star.
+
+35
+00:02:07.860 --> 00:02:17.350
+He wore a black leather jacket on stage, signed women's chests at tech conferences, and told everyone AI was the next industrial revolution.
+
+36
+00:02:17.350 --> 00:02:20.000
+And Wall Street didn't ask a single uncomfortable question.
+
+37
+00:02:20.000 --> 00:02:23.760
+Because when a stock goes up a thousand percent, nobody reads the footnotes.
+
+38
+00:02:23.760 --> 00:02:27.800
+Until one tiny problem in Asia blew the whole thing wide open.
+
+39
+00:02:27.800 --> 00:02:32.220
+See, there was one customer Nvidia wasn't allowed to sell its best AI chips to: China.
+
+40
+00:02:32.220 --> 00:02:37.030
+The U.S. government put strict export bans in place.
+
+41
+00:02:37.030 --> 00:02:43.000
+Washington's rule was simple: American AI chips cannot train foreign military AI.
+
+42
+00:02:43.000 --> 00:02:43.350
+Nvidia's response?
+
+43
+00:02:43.350 --> 00:02:46.610
+"Fine. We'll just design slightly slower chips for China."
+
+44
+00:02:46.610 --> 00:02:54.740
+Every time Washington tightened the ban, Nvidia tweaked the specs just enough to slip right underneath the legal limit.
+
+45
+00:02:54.740 --> 00:03:00.320
+It was like a speed limit sign that said fifty-five, and Nvidia drove fifty-four point nine.
+
+46
+00:03:00.320 --> 00:03:04.990
+Washington got annoyed.
+
+47
+00:03:04.990 --> 00:03:07.880
+Meanwhile, a massive gray market exploded overseas.
+
+48
+00:03:07.880 --> 00:03:16.140
+Reports surfaced of middlemen buying Nvidia servers in places like Singapore and Malaysia, stripping out the chips, and quietly routing them across borders.
+
+49
+00:03:16.140 --> 00:03:21.370
+"Sir, why does this tiny warehouse in Malaysia need ten thousand AI supercomputers?"
+
+50
+00:03:21.370 --> 00:03:25.280
+"Um... we really like high-definition Minecraft?"
+
+51
+00:03:25.280 --> 00:03:26.990
+For two years, investors shrugged it off.
+
+52
+00:03:26.990 --> 00:03:34.670
+As long as the revenue kept climbing, nobody cared who was actually plugging in those servers.
+
+53
+00:03:34.670 --> 00:03:37.280
+Then came November twenty twenty-six.
+
+54
+00:03:37.280 --> 00:03:42.200
+And the story stopped being about chips—and turned into a soap opera.
+
+55
+00:03:42.200 --> 00:03:44.930
+Out of nowhere, headlines exploded across Wall Street.
+
+56
+00:03:44.930 --> 00:03:49.070
+Jensen Huang suddenly stepped down as CEO in November after admitting to extramarital affairs.
+
+57
+00:03:49.070 --> 00:03:52.350
+Wait—Wall Street has seen CEOs survive scandals before.
+
+58
+00:03:52.350 --> 00:03:56.050
+So why did Washington immediately hit the panic button?
+
+59
+00:03:56.050 --> 00:04:05.650
+Because one of those relationships involved a woman named Alice Huang—who U.S. officials suspected had ties to Chinese intelligence.
+
+60
+00:04:05.650 --> 00:04:09.670
+Suddenly, Congress wasn't asking about quarterly earnings anymore.
+
+61
+00:04:09.670 --> 00:04:17.330
+They were asking whether America's most important technology company had been compromised from the inside.
+
+62
+00:04:17.330 --> 00:04:20.850
+"Hold on. The guy running our entire AI supply chain might have a security leak?"
+
+63
+00:04:20.850 --> 00:04:23.580
+"Relax, the board already put him back in charge."
+
+64
+00:04:23.580 --> 00:04:25.270
+"They put him BACK?!"
+
+65
+00:04:25.270 --> 00:04:31.910
+Yes. Under intense behind-the-scenes pressure, Nvidia's board actually reinstated him.
+
+66
+00:04:31.910 --> 00:04:35.090
+If lawmakers were suspicious before, reinstating him poured gasoline on a nuclear fire.
+
+67
+00:04:35.090 --> 00:04:40.220
+Within days, Jensen Huang was hauled up to Capitol Hill.
+
+68
+00:04:40.220 --> 00:04:45.880
+For nearly twelve brutal hours, senators grilled him on live television.
+
+69
+00:04:45.880 --> 00:04:49.380
+Were Nvidia chips illegally diverted to China?
+
+70
+00:04:49.380 --> 00:04:51.230
+Did his personal life create a national security blind spot?
+
+71
+00:04:51.230 --> 00:04:56.800
+Who inside Nvidia actually knew where those billions of dollars of GPUs were ending up?
+
+72
+00:04:56.800 --> 00:05:00.160
+Huang pushed back hard—and then, days later, the accounting bomb dropped.
+
+73
+00:05:00.160 --> 00:05:08.100
+In early December twenty twenty-six, Nvidia officially delayed its Form ten-Q financial filing.
+
+74
+00:05:08.100 --> 00:05:12.470
+On Wall Street, delaying a ten-Q is the corporate equivalent of screaming "fire" inside a crowded theater.
+
+75
+00:05:12.470 --> 00:05:16.470
+You don't delay your numbers because your printer jammed.
+
+76
+00:05:16.470 --> 00:05:22.190
+You delay your numbers when the accountants refuse to sign them.
+
+77
+00:05:22.190 --> 00:05:28.170
+And look at the exact words Nvidia put in its filing: it admitted to "material weaknesses" in its internal controls.
+
+78
+00:05:28.170 --> 00:05:38.000
+Even worse, it said senior management failed to "set an appropriate tone" or properly disclose potential conflicts of interest.
+
+79
+00:05:38.000 --> 00:05:39.560
+And then came the knockout punch.
+
+80
+00:05:39.560 --> 00:05:44.840
+Nvidia revealed that previous internal control reports from its big-four auditor, PwC, could "no longer be relied upon."
+
+81
+00:05:44.840 --> 00:05:52.540
+Wait—let's translate that from Wall Street lawyer-speak into plain English.
+
+82
+00:05:52.540 --> 00:06:01.160
+"No longer be relied upon" means the people hired to double-check the company's safety rails just admitted the rails weren't actually attached.
+
+83
+00:06:01.160 --> 00:06:03.960
+Nvidia's stock plunged.
+
+84
+00:06:03.960 --> 00:06:12.170
+Overnight, hundreds of billions of dollars in market value evaporated while panicked analysts scrambled to figure out what comes next.
+
+85
+00:06:12.170 --> 00:06:15.130
+Could the SEC launch a formal investigation?
+
+86
+00:06:15.130 --> 00:06:17.900
+Would institutional pension funds be forced to dump the stock?
+
+87
+00:06:17.900 --> 00:06:21.450
+Or was this just messy governance inside a company that grew too big, too fast?
+
+88
+00:06:21.450 --> 00:06:29.980
+To understand why this matters so much to you, look at what happened the last time a market darling hid behind weak internal controls.
+
+89
+00:06:29.980 --> 00:06:42.020
+In two thousand one, Enron had the smartest executives in America and a Big Five auditor signing off on everything—until one missed filing unraveled a sixty-three-billion-dollar empire.
+
+90
+00:06:42.020 --> 00:06:47.430
+Now, nobody is saying Nvidia is Enron.
+
+91
+00:06:47.430 --> 00:06:50.550
+Nvidia actually sells real, insanely valuable silicon that the entire AI industry desperately needs.
+
+92
+00:06:50.550 --> 00:06:54.290
+In fact, that's the entire paradox.
+
+93
+00:06:54.290 --> 00:06:56.960
+Big Tech can't just boycott Nvidia tomorrow.
+
+94
+00:06:56.960 --> 00:07:02.920
+Microsoft, Google, Meta, and Amazon still need millions of GPUs to stay alive in the AI race.
+
+95
+00:07:02.920 --> 00:07:05.320
+"Should we cancel our Nvidia order?"
+
+96
+00:07:05.320 --> 00:07:08.370
+"Sure—unless you want our AI to run on a toaster."
+
+97
+00:07:08.370 --> 00:07:13.520
+So Wall Street is stuck in the weirdest standoff in market history.
+
+98
+00:07:13.520 --> 00:07:17.670
+On one side, you have the most profitable hardware monopoly on Earth.
+
+99
+00:07:17.670 --> 00:07:29.110
+On the other side, you have delayed SEC filings, an auditor backing away from past reports, angry lawmakers in Washington, and a CEO who just survived twelve hours under oath.
+
+100
+00:07:29.110 --> 00:07:29.680
+So what happens next?
+
+101
+00:07:29.680 --> 00:07:41.150
+Either Nvidia cleans house, tightens its compliance, and proves this was just an embarrassing governance scare—making the December crash look like a massive buying dip.
+
+102
+00:07:41.150 --> 00:07:51.060
+Or regulators dig deeper into those missing controls and overseas chip routes—turning a three-trillion-dollar miracle into the biggest corporate scandal of the twenty-twenties.
+
+103
+00:07:51.060 --> 00:07:58.540
+Right now, even Wall Street's smartest hedge funds don't know which door opens next.
+
+104
+00:07:58.540 --> 00:08:06.350
+One thing is for sure: when a three-trillion-dollar company says "don't trust our old paperwork," everybody suddenly starts reading the fine print.
+

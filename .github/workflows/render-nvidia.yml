@@ -1,0 +1,250 @@
+name: Nvidia Scandal 24-Worker Video Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "Project directory containing story.js (or anim/story.js) and audio/"
+        required: true
+        default: "projects/nvidia_2026"
+        type: string
+      voice_file:
+        description: "Path to voiceover file (MP3 or WAV) relative to repo root"
+        required: true
+        default: "projects/nvidia_2026/audio/voice.wav"
+        type: string
+      output_name:
+        description: "Output MP4 filename"
+        required: true
+        default: "nvidia_scandal_8min.mp4"
+        type: string
+      music:
+        description: "Music bed: auto, none, or repo-relative WAV path"
+        required: true
+        default: "auto"
+        type: string
+      music_level:
+        description: "Music bed fraction of voice RMS (0.10 to 0.20)"
+        required: true
+        default: "0.15"
+        type: string
+      sfx_gain:
+        description: "SFX gain multiplier (e.g. 1.0 or 0.7)"
+        required: true
+        default: "1.0"
+        type: string
+      duration:
+        description: "Optional duration override in seconds (leave empty for full voiceover)"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.project_dir }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Plan 24 Matrix Chunks
+    runs-on: ubuntu-latest
+    outputs:
+      duration: ${{ steps.calc.outputs.duration }}
+      total_frames: ${{ steps.calc.outputs.total_frames }}
+      chunks: ${{ steps.calc.outputs.chunks }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ffprobe
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Calculate exact audio duration and 24-worker frame ranges
+        id: calc
+        shell: python3 {0}
+        run: |
+          import json, math, os, subprocess, sys
+
+          voice = "${{ inputs.voice_file }}"
+          if not os.path.isfile(voice):
+              print(f"ERROR: voice file not found: {voice}", file=sys.stderr)
+              sys.exit(1)
+
+          dur_override = "${{ inputs.duration }}".strip()
+          if dur_override:
+              dur = float(dur_override)
+          else:
+              out = subprocess.check_output(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voice],
+                  text=True,
+              ).strip()
+              dur = float(out)
+
+          fps = 30
+          total_frames = max(1, round(dur * fps))
+          workers = 24
+          chunks = []
+          for w in range(workers):
+              start = (w * total_frames) // workers
+              end = ((w + 1) * total_frames) // workers
+              if start < end:
+                  chunks.append({"worker": w, "start": start, "end": end})
+
+          print(f"Voice duration: {dur:.3f}s | Total frames: {total_frames} | Active workers: {len(chunks)}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"duration={dur:.6f}\n")
+              fh.write(f"total_frames={total_frames}\n")
+              fh.write(f"chunks={json.dumps(chunks)}\n")
+
+  render-chunk:
+    name: Render Worker ${{ matrix.chunk.worker }}
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      max-parallel: 24
+      matrix:
+        chunk: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install ffmpeg & Playwright Chromium
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          cd .agents/skills/crayon-capital-explainer/engine
+          npm ci
+          npx playwright-core install chromium --with-deps
+
+      - name: Stage anim directory
+        run: |
+          ENGINE=".agents/skills/crayon-capital-explainer/engine"
+          PROJ="${{ inputs.project_dir }}"
+          WORK="work_anim"
+          mkdir -p "$WORK/frames"
+          cp "$ENGINE"/{render.html,scene.js,characters.js,props.js,crayon.js,cc.js,cc_props.js,captions.js} "$WORK/"
+          cp -r "$ENGINE/fonts" "$WORK/"
+          if [ -f "$PROJ/anim/story.js" ]; then
+            cp "$PROJ/anim/story.js" "$WORK/story.js"
+          elif [ -f "$PROJ/story.js" ]; then
+            cp "$PROJ/story.js" "$WORK/story.js"
+          else
+            echo "ERROR: story.js not found in $PROJ/anim/story.js or $PROJ/story.js" >&2
+            exit 1
+          fi
+
+      - name: Render frame slice [${{ matrix.chunk.start }}, ${{ matrix.chunk.end }})
+        run: |
+          ENGINE="$(pwd)/.agents/skills/crayon-capital-explainer/engine"
+          WORK="$(pwd)/work_anim"
+          NODE_PATH="$ENGINE/node_modules" node "$ENGINE/render.mjs" \
+            "$WORK" "${{ needs.plan.outputs.total_frames }}" \
+            "${{ matrix.chunk.start }}" "${{ matrix.chunk.end }}"
+
+      - name: Encode chunk video at exact 30 fps
+        run: |
+          PAD=$(printf "%02d" "${{ matrix.chunk.worker }}")
+          mkdir -p chunk_out
+          ffmpeg -v warning -y -framerate 30 -start_number "${{ matrix.chunk.start }}" \
+            -i "work_anim/frames/%05d.jpg" \
+            -c:v libx264 -preset fast -crf 16 -bf 0 -pix_fmt yuv420p \
+            "chunk_out/part_${PAD}.mp4"
+          cp work_anim/cues_*.json chunk_out/
+          cp work_anim/offscreen_*.json chunk_out/
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.worker }}
+          path: chunk_out/
+          retention-days: 1
+
+  merge-and-mux:
+    name: Merge Chunks & Sync Audio
+    needs: [plan, render-chunk]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg & Python audio deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg python3-numpy python3-scipy python3-pil
+
+      - name: Download all 24 worker chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Concatenate video chunks in exact frame order
+        run: |
+          ls -1 chunks/part_*.mp4 | sort | sed "s|^|file '$(pwd)/|" | sed "s|$|'|" > concat.txt
+          cat concat.txt
+          ffmpeg -v warning -y -f concat -safe 0 -i concat.txt -c copy video_only.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4
+
+      - name: Merge SFX cues & mix voice + SFX + music bed
+        run: |
+          ENGINE=".agents/skills/crayon-capital-explainer/engine"
+          SFXDIR="$ENGINE/sfx"
+          python3 "$ENGINE/merge_cues.py" --dir chunks
+          [ -f "$SFXDIR/pop.wav" ] || python3 "$ENGINE/sfx.py" gen --dir "$SFXDIR"
+
+          VDUR_RAW=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_only.mp4 | head -n1 | tr -d '\r')
+          TARGET_DUR=$(python3 -c "print(f'{max(float(\"${{ needs.plan.outputs.duration }}\"), float(\"$VDUR_RAW\")):.6f}')")
+
+          python3 "$ENGINE/sfx.py" mix \
+            --cues chunks/cues.json \
+            --voice "${{ inputs.voice_file }}" \
+            --dur "$TARGET_DUR" \
+            --music "${{ inputs.music }}" \
+            --sfxdir "$SFXDIR" \
+            --music-level "${{ inputs.music_level }}" \
+            --sfx-gain "${{ inputs.sfx_gain }}" \
+            --out work_mix.wav
+
+          ffmpeg -v warning -y -i work_mix.wav -af "loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,apad" -t "$VDUR_RAW" -ac 2 work_audio_norm.wav
+
+      - name: Mux video + synced audio & run QA check
+        run: |
+          OUT="out/${{ inputs.output_name }}"
+          mkdir -p "$(dirname "$OUT")"
+          ffmpeg -v warning -y -i video_only.mp4 -i work_audio_norm.wav \
+            -map 0:v -map 1:a -c:v copy \
+            -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT"
+
+          echo "=== Final Video QA ==="
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration:format=duration -of default=nw=1 "$OUT"
+          python3 - <<'PY'
+          import json, subprocess
+          out = "out/${{ inputs.output_name }}"
+          info = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", out
+          ], text=True))
+          streams = {s["codec_type"]: s for s in info.get("streams", [])}
+          assert "video" in streams and "audio" in streams, f"Missing stream: {streams.keys()}"
+          fmt_dur = float(info["format"].get("duration", 0))
+          v_dur = float(streams["video"].get("duration") or fmt_dur)
+          a_dur = float(streams["audio"].get("duration") or fmt_dur)
+          diff = abs(v_dur - a_dur)
+          print(f"Sync check: video={v_dur:.3f}s audio={a_dur:.3f}s fmt={fmt_dur:.3f}s diff={diff:.3f}s")
+          assert diff <= 2.0, f"A/V sync drift too high: {diff:.3f}s"
+          PY
+
+      - name: Upload final MP4 & QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          if-no-files-found: ignore
+          path: |
+            out/${{ inputs.output_name }}
+            chunks/offscreen_text.json
+            chunks/cues.json
+            ${{ inputs.project_dir }}/audio/voice.vtt
+          retention-days: 7
